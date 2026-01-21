@@ -1,0 +1,285 @@
+import React from 'react';
+import { 
+  Heart, 
+  ShieldCheck, 
+  Zap, 
+  PieChart, 
+  CheckCircle2, 
+  Instagram, 
+  Facebook, 
+  Twitter,
+  ArrowRight,
+  Dog,
+  Stethoscope,
+  Utensils,
+  Home,
+  HeartHandshake
+} from 'lucide-react';
+
+const DONATION_OPTIONS = [
+  { 
+    value: 30, 
+    text: "Com R$ 30,00 você ajuda a garantir refeições para um cachorro resgatado. Um gesto simples que significa um dia sem fome. Obrigada por ajudar 💙", 
+    checkout: "https://app.evopay.cash/checkout/cmkmxiary000isq5357afq5ch" 
+  },
+  { 
+    value: 50, 
+    text: "Sua doação contribui para ração e cuidados básicos, levando conforto e segurança a quem já sofreu demais. Obrigada por fazer parte dessa corrente do bem 🐶", 
+    checkout: "https://app.evopay.cash/checkout/cmkmxqbry000ksq53s5efv5rb" 
+  },
+  { 
+    value: 70, 
+    text: "Com R$ 70,00 você ajuda diretamente na alimentação e nos primeiros cuidados de um resgatado. Seu apoio salva vidas. Gratidão infinita 🙏", 
+    checkout: "https://app.evopay.cash/checkout/cmkmxym8q000msq53u1zdtgsp" 
+  },
+  { 
+    value: 100, 
+    text: "Esse valor ajuda a manter ração e medicamentos essenciais para nossos cães. Você está ajudando a transformar dor em esperança 💛", 
+    checkout: "https://app.evopay.cash/checkout/cmkmy0gg8000osq53v19g9xpo" 
+  },
+  { 
+    value: 120, 
+    text: "Com essa doação, você contribui para tratamentos, remédios e bem-estar dos nossos cães. Obrigada por acreditar nessa causa tão importante 🐕✨", 
+    checkout: "https://app.evopay.cash/checkout/cmkmy6k2j000qsq5324a0bdhd" 
+  },
+  { 
+    value: 150, 
+    text: "Uma doação poderosa que ajuda a manter o canil funcionando e salvar ainda mais vidas. Seu coração gigante faz toda a diferença 💖", 
+    checkout: "https://app.evopay.cash/checkout/cmkmy9i4w000ssq53py1hnb5x" 
+  },
+];
+
+const App: React.FC = () => {
+  const handleDonate = (link: string) => {
+    // Em uma aplicação real, aqui redirecionaria para o link de checkout correspondente
+    console.log(`Redirecionando para checkout: ${link}`);
+    window.open(link, '_blank');
+  };
+
+  const scrollToSection = (id: string) => {
+    const element = document.getElementById(id);
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
+  return (
+    <div className="min-h-screen gradient-bg">
+      {/* Header / Nav */}
+      <nav className="fixed top-0 left-0 right-0 z-50 glass-card h-20 border-b border-blue-100/30">
+        <div className="max-w-7xl mx-auto px-6 h-full flex items-center justify-between">
+          <div className="flex items-center gap-2 cursor-pointer" onClick={() => window.scrollTo({top: 0, behavior: 'smooth'})}>
+            <div className="w-10 h-10 bg-blue-500 rounded-xl flex items-center justify-center text-white shadow-lg shadow-blue-200">
+              <Heart size={24} fill="currentColor" />
+            </div>
+            <span className="text-xl font-bold tracking-tight text-blue-900">Resgate Animal</span>
+          </div>
+          <div className="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600">
+            <button onClick={() => scrollToSection('missao')} className="hover:text-blue-600 transition-colors">Nossa Missão</button>
+            <button onClick={() => scrollToSection('doar')} className="hover:text-blue-600 transition-colors">Como Ajudar</button>
+            <button 
+              onClick={() => scrollToSection('doar')} 
+              className="bg-blue-600 text-white px-6 py-2.5 rounded-full hover:bg-blue-700 transition-all shadow-md shadow-blue-100"
+            >
+              Doar Agora
+            </button>
+          </div>
+        </div>
+      </nav>
+
+      {/* Hero Section */}
+      <header className="max-w-4xl mx-auto px-6 pt-40 pb-12 md:pb-24 text-center">
+        <h1 className="text-4xl md:text-6xl font-bold text-slate-900 leading-[1.1] mb-6">
+          Sua contribuição pode <span className="text-blue-600">transformar vidas</span>
+        </h1>
+        <p className="text-lg md:text-xl text-slate-600 mb-10 max-w-2xl mx-auto font-light leading-relaxed">
+          Mais de 30 cachorros dependem exclusivamente de nós para sobreviver. Ajude-nos a continuar protegendo quem já sofreu tanto.
+        </p>
+        
+        <div className="relative rounded-3xl overflow-hidden shadow-2xl shadow-blue-100/50 max-w-3xl mx-auto aspect-video mb-12 border-8 border-white">
+          <img 
+            src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&q=80&w=1200" 
+            alt="Cães resgatados" 
+            className="w-full h-full object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
+        </div>
+      </header>
+
+      {/* Seção Explicativa / Missão */}
+      <section id="missao" className="max-w-7xl mx-auto px-6 py-24 scroll-mt-24">
+        <div className="text-center mb-16">
+          <span className="text-blue-600 font-bold uppercase tracking-widest text-sm">Nossa Missão</span>
+          <h2 className="text-4xl font-bold text-slate-900 mt-2">Por que sua ajuda é importante?</h2>
+          <p className="text-slate-500 mt-4 max-w-2xl mx-auto">
+            Acolhemos cães resgatados das ruas, vítimas de abandono, fome e maus-tratos. Hoje, lutamos para não deixá-los passar fome novamente.
+          </p>
+        </div>
+
+        <div className="grid md:grid-cols-3 gap-8 mb-20">
+          <div className="bg-white p-8 rounded-[32px] shadow-sm border border-blue-50 hover:shadow-md transition-shadow">
+            <div className="w-14 h-14 bg-blue-50 rounded-2xl flex items-center justify-center text-blue-600 mb-6">
+              <Utensils size={28} />
+            </div>
+            <h3 className="text-xl font-bold text-slate-900 mb-3">Alimentação Diária</h3>
+            <p className="text-slate-600 leading-relaxed">Garantir ração de qualidade para que nenhum dos nossos 30 protegidos durma com fome.</p>
+          </div>
+          <div className="bg-white p-8 rounded-[32px] shadow-sm border border-blue-50 hover:shadow-md transition-shadow">
+            <div className="w-14 h-14 bg-blue-50 rounded-2xl flex items-center justify-center text-blue-600 mb-6">
+              <Stethoscope size={28} />
+            </div>
+            <h3 className="text-xl font-bold text-slate-900 mb-3">Saúde e Remédios</h3>
+            <p className="text-slate-600 leading-relaxed">Custear tratamentos veterinários, vacinas e medicamentos essenciais para a recuperação.</p>
+          </div>
+          <div className="bg-white p-8 rounded-[32px] shadow-sm border border-blue-50 hover:shadow-md transition-shadow">
+            <div className="w-14 h-14 bg-blue-50 rounded-2xl flex items-center justify-center text-blue-600 mb-6">
+              <Home size={28} />
+            </div>
+            <h3 className="text-xl font-bold text-slate-900 mb-3">Ambiente Digno</h3>
+            <p className="text-slate-600 leading-relaxed">Manter um espaço seguro e limpo para que eles possam esperar por uma adoção responsável.</p>
+          </div>
+        </div>
+
+        <div className="grid md:grid-cols-2 gap-12 items-center">
+          <div className="space-y-6">
+            <h3 className="text-3xl font-bold text-slate-900">Onde o valor será utilizado?</h3>
+            <p className="text-slate-600 leading-relaxed">
+              Cada real arrecadado tem um destino claro e transparente: garantir a sobrevivência e o bem-estar de animais que só conheceram a dor nas ruas.
+            </p>
+            <div className="space-y-4">
+              <div className="flex gap-4">
+                <div className="w-12 h-12 shrink-0 bg-blue-50 rounded-2xl flex items-center justify-center text-blue-600">
+                  <PieChart size={24} />
+                </div>
+                <div>
+                  <h4 className="font-semibold text-lg text-slate-800">Transparência no Uso</h4>
+                  <p className="text-slate-600">Todo o valor é revertido exclusivamente em insumos básicos e cuidados diretos com os cães.</p>
+                </div>
+              </div>
+              <div className="flex gap-4">
+                <div className="w-12 h-12 shrink-0 bg-blue-50 rounded-2xl flex items-center justify-center text-blue-600">
+                  <HeartHandshake size={24} />
+                </div>
+                <div>
+                  <h4 className="font-semibold text-lg text-slate-800">Cuidado Humano</h4>
+                  <p className="text-slate-600">Além da comida, oferecemos paciência e carinho para reabilitar o coração desses animais.</p>
+                </div>
+              </div>
+            </div>
+            <p className="text-slate-600 leading-relaxed italic border-l-4 border-blue-200 pl-4 py-2">
+              "Hoje, não estou conseguindo comprar ração suficiente. Sua ajuda é a única esperança para que eles não voltem a sofrer."
+            </p>
+          </div>
+          <div className="grid grid-cols-2 gap-4">
+            <div className="bg-white p-6 rounded-3xl shadow-sm border border-blue-50 text-center">
+              <div className="text-4xl font-bold text-blue-600 mb-1">30+</div>
+              <div className="text-sm text-slate-500 font-medium">Cachorros Acolhidos</div>
+            </div>
+            <div className="bg-white p-6 rounded-3xl shadow-sm border border-blue-50 text-center">
+              <div className="text-4xl font-bold text-blue-600 mb-1">1 Ano</div>
+              <div className="text-sm text-slate-500 font-medium">De Proteção Garantida</div>
+            </div>
+            <div className="col-span-2 bg-blue-600 text-white p-8 rounded-3xl shadow-lg shadow-blue-200 text-center">
+              <h3 className="text-2xl font-bold mb-2">Meta: R$ 70.000</h3>
+              <p className="text-blue-50 opacity-90">Valor necessário para manter o canil funcionando plenamente por 12 meses.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Seção de Doações */}
+      <section id="doar" className="py-24 bg-white/50 scroll-mt-20">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-bold text-slate-900 mb-4">Escolha um valor para doar</h2>
+            <p className="text-slate-500 max-w-xl mx-auto">Sua contribuição é a diferença entre o abandono e uma vida digna. Escolha como ajudar:</p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+            {DONATION_OPTIONS.map((opt) => (
+              <div key={opt.value} className="glass-card p-8 rounded-[40px] flex flex-col items-center text-center group hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+                <div className="text-slate-400 text-sm font-bold uppercase tracking-widest mb-2 group-hover:text-blue-500 transition-colors">Doação 🐾</div>
+                <div className="text-5xl font-black text-slate-900 mb-4 flex items-start gap-1">
+                  <span className="text-xl mt-2">R$</span> {opt.value}
+                </div>
+                <p className="text-slate-500 mb-8 min-h-[64px] leading-snug">
+                  {opt.text}
+                </p>
+                <button 
+                  onClick={() => handleDonate(opt.checkout)}
+                  className="w-full bg-slate-900 text-white py-4 rounded-2xl font-bold text-lg group-hover:bg-blue-600 transition-all flex items-center justify-center gap-2"
+                >
+                  Doar agora
+                  <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
+                </button>
+              </div>
+            ))}
+          </div>
+
+          {/* Destaque de confiança */}
+          <div className="mt-20 flex flex-wrap justify-center gap-8 md:gap-16">
+            <div className="flex items-center gap-3 text-slate-600">
+              <ShieldCheck className="text-blue-500" />
+              <span className="text-sm font-semibold">Pagamento Seguro</span>
+            </div>
+            <div className="flex items-center gap-3 text-slate-600">
+              <Zap className="text-blue-500" />
+              <span className="text-sm font-semibold">Doação Rápida e Simples</span>
+            </div>
+            <div className="flex items-center gap-3 text-slate-600">
+              <CheckCircle2 className="text-blue-500" />
+              <span className="text-sm font-semibold">Transparência Garantida</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Chamada Final (CTA) */}
+      <section className="max-w-4xl mx-auto px-6 py-24 text-center">
+        <div className="bg-blue-50 p-12 md:p-20 rounded-[60px] relative overflow-hidden">
+          <div className="absolute top-0 right-0 w-64 h-64 bg-blue-100/50 rounded-full -mr-20 -mt-20 blur-3xl"></div>
+          <div className="relative z-10">
+            <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-6">Sua ajuda salva vidas agora.</h2>
+            <p className="text-xl text-slate-600 mb-10">
+              Cada contribuição faz a diferença. Obrigado por apoiar essa causa e por se importar 💙
+            </p>
+            <button 
+              onClick={() => scrollToSection('doar')}
+              className="bg-blue-600 text-white px-10 py-5 rounded-full font-bold text-xl hover:bg-blue-700 transition-all shadow-xl shadow-blue-200"
+            >
+              Quero ajudar agora
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* Rodapé */}
+      <footer className="bg-slate-900 text-slate-400 py-16">
+        <div className="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-8">
+          <div className="text-center md:text-left">
+            <div className="text-white text-2xl font-bold mb-2">Canil Esperança</div>
+            <p className="text-sm">Acolhendo e protegendo quem não tem voz.</p>
+          </div>
+          
+          <div className="flex gap-6">
+            <a href="#" className="w-12 h-12 rounded-full border border-slate-700 flex items-center justify-center hover:bg-blue-600 hover:border-blue-600 hover:text-white transition-all">
+              <Instagram size={20} />
+            </a>
+            <a href="#" className="w-12 h-12 rounded-full border border-slate-700 flex items-center justify-center hover:bg-blue-600 hover:border-blue-600 hover:text-white transition-all">
+              <Facebook size={20} />
+            </a>
+            <a href="#" className="w-12 h-12 rounded-full border border-slate-700 flex items-center justify-center hover:bg-blue-600 hover:border-blue-600 hover:text-white transition-all">
+              <Twitter size={20} />
+            </a>
+          </div>
+
+          <div className="text-sm">
+            © 2026 Vakinha Peluda. Desenvolvido com carinho.
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+};
+
+export default App;
